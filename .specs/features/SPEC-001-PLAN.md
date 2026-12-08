@@ -3,7 +3,7 @@
 ## Flujo
 ```
 Firestore: se crea users/{uid}/transfers/{transferId}                  (la app, ya validado por las reglas)
-└─ notifyTransferReceived (onDocumentCreated, región de Firestore, sin reintentos)   (R1, R13)
+└─ onTransferCreatedNotify (onDocumentCreated, región de Firestore, sin reintentos)   (R1, R13)
    ├─ parseTransfer(datos)           → inválido → log y fin                          (R2, R3)
    ├─ type != third_party o destinationUid == uid → fin                              (R2)
    ├─ lee users/{destinationUid}.notificationTokens → limpia → vacío → fin           (R4)

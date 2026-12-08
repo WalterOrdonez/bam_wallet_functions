@@ -4,9 +4,9 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const { REGION } = require('../src/config');
 
-test('exporta notifyTransferReceived con región, sin reintentos y ruta correcta (R1, R13)', () => {
-  const { notifyTransferReceived } = require('../index');
-  const endpoint = notifyTransferReceived.__endpoint;
+test('exporta onTransferCreatedNotify con región, sin reintentos y ruta correcta (R1, R13)', () => {
+  const { onTransferCreatedNotify } = require('../index');
+  const endpoint = onTransferCreatedNotify.__endpoint;
 
   assert.deepEqual(endpoint.region, [REGION]);
   assert.equal(endpoint.eventTrigger.retry, false);
@@ -15,6 +15,6 @@ test('exporta notifyTransferReceived con región, sin reintentos y ruta correcta
 });
 
 test('no declara variables de entorno ni secretos (R13)', () => {
-  const { notifyTransferReceived } = require('../index');
-  assert.equal(notifyTransferReceived.__endpoint.secretEnvironmentVariables, undefined);
+  const { onTransferCreatedNotify } = require('../index');
+  assert.equal(onTransferCreatedNotify.__endpoint.secretEnvironmentVariables, undefined);
 });

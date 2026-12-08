@@ -1,6 +1,6 @@
 # bam_wallet_functions
 
-Cloud Functions de Firebase de la wallet `bam_wallet_transfers`. Hoy tiene una función, `notifyTransferReceived`, que envía el aviso push al destino de una transferencia. Specs en `.specs/` (SPEC-001).
+Cloud Functions de Firebase de la wallet `bam_wallet_transfers`. Hoy tiene una función, `onTransferCreatedNotify`, que envía el aviso push al destino de una transferencia. Specs en `.specs/` (SPEC-001).
 
 ## Probar
 
@@ -20,15 +20,17 @@ npm run test:unit # solo pruebas puras; las del orquestador se omiten sin emulad
 3. Corré `npm test` y verificá que todo pase.
 4. `firebase deploy --only functions`
 
+> **Registro npm:** Cloud Build instala las dependencias desde las URLs de `functions/package-lock.json` y no tiene credenciales del registro corporativo (JFrog). Si regenerás el lock en la red del banco, cambiá esas URLs a `https://registry.npmjs.org/` antes de desplegar; si no, el build falla con `E401`.
+
 ## Ver logs
 
 ```
-firebase functions:log --only notifyTransferReceived
+firebase functions:log --only onTransferCreatedNotify
 ```
 
 Los logs solo llevan `transferId` y conteos (INV-4).
 
 ## Revertir
 
-- Quitar la función: `firebase functions:delete notifyTransferReceived --region <región>`.
+- Quitar la función: `firebase functions:delete onTransferCreatedNotify --region <región>`.
 - Volver a una versión anterior: `git checkout <commit>` y `firebase deploy --only functions`.

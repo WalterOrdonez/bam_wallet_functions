@@ -1,4 +1,4 @@
-﻿node_modules/
+node_modules/
 *-firebase-adminsdk-*.json
 firebase-debug.log
 firestore-debug.log

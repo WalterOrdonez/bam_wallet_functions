@@ -6,7 +6,7 @@ La app `bam_wallet_transfers` permite transferir dinero a la cuenta de un tercer
 Como titular de una cuenta quiero recibir una notificación en mi teléfono cuando alguien me transfiere dinero, para enterarme aunque no tenga la app abierta.
 ## Reglas de negocio
 ### Disparador
-R1. La función `notifyTransferReceived` se activa al **crear** un documento `users/{uid}/transfers/{transferId}` en Firestore. Se ejecuta después de que la transferencia quedó aplicada: un fallo aquí nunca afecta a la transferencia ni a los saldos. Los reintentos están desactivados.
+R1. La función `onTransferCreatedNotify` se activa al **crear** un documento `users/{uid}/transfers/{transferId}` en Firestore. Se ejecuta después de que la transferencia quedó aplicada: un fallo aquí nunca afecta a la transferencia ni a los saldos. Los reintentos están desactivados.
 R2. Solo avisa si `type` es `third_party` y `destinationUid` es un texto distinto de `uid`. En cualquier otro caso termina sin enviar nada.
 R3. Si falta un dato necesario (`destinationUid`, `destinationAmount` numérico mayor que cero, `destinationCurrency` igual a `usd` o `quetzal`), registra un aviso con el `transferId` y termina sin enviar nada (INV-3).
 ### Destinatarios

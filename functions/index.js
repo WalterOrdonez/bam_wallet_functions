@@ -17,7 +17,7 @@ initializeApp();
  * Región = región de Firestore y sin reintentos (R13, INV-3).
  * Este archivo solo conecta; la lógica vive en src/ (INV-5).
  */
-exports.notifyTransferReceived = onDocumentCreated(
+exports.onTransferCreatedNotify = onDocumentCreated(
   {
     document: 'users/{uid}/transfers/{transferId}',
     region: REGION,
