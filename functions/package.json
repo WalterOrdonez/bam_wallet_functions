@@ -1,0 +1,18 @@
+﻿{
+  "name": "bam-wallet-functions",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Cloud Functions de la wallet bam_wallet_transfers",
+  "main": "index.js",
+  "engines": { "node": "22" },
+  "scripts": {
+    "test": "firebase emulators:exec --only firestore --project demo-bam-wallet \"node --test --experimental-test-coverage\"",
+    "test:unit": "node --test",
+    "deploy": "firebase deploy --only functions",
+    "logs": "firebase functions:log"
+  },
+  "dependencies": {
+    "firebase-admin": "^13.0.0",
+    "firebase-functions": "^6.0.0"
+  }
+}
